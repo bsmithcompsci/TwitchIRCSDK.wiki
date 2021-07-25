@@ -1,4 +1,8 @@
 First we need to establish a TwitchIRC Client. This client will allow us to communicate with the TwitchChat API.
+
+Which we need to have some information first.
+Twitch Personal OAuthentication Token: https://twitchapps.com/tmi/
+Twitch Account Username: https://www.twitch.tv/settings/profile [Under Profile Settings]
 ```cpp
 // File loading approach to enter in the oauth information.
 TwitchIRC::TwitchIRC *twitchIRC = TwitchIRC::TwitchIRC::LoadFromFile("twitch.secret");
