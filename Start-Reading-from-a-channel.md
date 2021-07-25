@@ -23,11 +23,25 @@ void HandleRecv(TwitchIRC::Message _message)
 twitchIRC->SetReceiveMessageCallback(HandleRecv);
 ```
 
+Though we aren't just done yet, we need to join a channel, and connect to the irc server.
+```cpp
+// Direct our TwitchIRC Client to this channel.
+twitchIRC->Connect("channelname");
+
+// Ensure that we are still connected.
+while (twitchIRC->IsConnected())
+{
+    // Keep the network alive, and updating the callbacks.
+    twitchIRC->Poll();
+}
+```
+
 Full Solution:
 ```cpp
 #include "twitchirc.h"
 #include <iostream>
 
+// Listen to the incoming messages.
 void HandleRecv(TwitchIRC::Message _message)
 {
     printf("<#%s> %s : %s\n", _message.GetChannelID().c_str(), _message.GetAuthor().GetUsername().c_str(), _message.GetString().c_str());
@@ -35,14 +49,26 @@ void HandleRecv(TwitchIRC::Message _message)
 
 int main()
 {
-
+    // Load the TwitchIRC OAuth information from a file.
     TwitchIRC::TwitchIRC twitchIRC = TwitchIRC::TwitchIRC::LoadFromFile("twitch.secret");
 
     if (twitchIRC != nullptr)
     {
+        // Setup our callback.
         twitchIRC->SetReceiveMessageCallback(HandleRecv);
+
+        // Direct our TwitchIRC Client to this channel.
+        twitchIRC->Connect("ludwig");
+
+        // Ensure that we are still connected.
+        while (twitchIRC->IsConnected())
+        {
+            // Keep the network alive, and updating the callbacks.
+            twitchIRC->Poll();
+        }
+        return 0;
     }
 
-    return 0;
+    return 1;
 }
 ```
